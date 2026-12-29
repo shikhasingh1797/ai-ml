@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+.bootstrap/
+.venv/
+__pycache__/
+*.pyc
+vectorstore/*.faiss
+.pytest_cache/
+.cache/
+data/returns.json.lock
+data/returns.tmp
