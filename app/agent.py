@@ -59,6 +59,10 @@ def route(state):
     session = current.get()
     text = state["message"].lower().strip()
     ids = set(re.findall(r"\bord[\s-]*([0-9]+)\b", text))
+    if re.search(r"\bord-?(?!er\w*\b)\w+\b", text) and not ids:
+        session.order_id = session.reason = session.waiting = ""
+        session.conditions.clear()
+        return {"answer": "Order not found"}
     if len(ids) > 1:
         return {"answer": "Please ask about one order at a time."}
     if ids:
@@ -136,17 +140,28 @@ def lookup(state):
     order = tools.get_order_details(order_id)
     result = {"tools_used": ["get_order_details"], "order": order}
     if not order:
-        current.get().order_id = ""
-        result["answer"] = f"Order {order_id} not found. Please check the order ID."
+        session = current.get()
+        session.order_id = session.reason = session.waiting = ""
+        session.conditions.clear()
+        result["answer"] = "Order not found"
     elif state["action"] == "lookup":
-        delivery = f" on {order['delivered_on']}" if order.get("delivered_on") else ""
-        result["answer"] = (f"{order_id} — {order['product']} (₹{order['price']}) "
-                            f"was {order['status']}{delivery}.")
+        details = f"{order_id} — {order['customer']}, {order['product']} (₹{order['price']})."
+        if order["status"] == "shipped":
+            details += (f" Shipped via {order['carrier']}."
+                        f" Expected delivery on {order['expected_delivery']}.")
+        elif order.get("delivered_on"):
+            details += f" Delivered on {order['delivered_on']}."
+        else:
+            details += f" Status is {order['status']}."
+        result["answer"] = details
     return result
 
 
 def read_conditions(session, message):
     text = message.lower().strip(" .!")
+    text = text.replace("’", "'")
+    if re.search(r"\b(maybe|unsure|not sure|might|uncertain)\b", text):
+        return
     if session.waiting == "reason" and not re.search(r"\breturn\b|^ord\d|^(yes|no)$", text):
         session.reason = message.strip()
     elif session.waiting in tools.QUESTIONS and text in ("yes", "no", "yes i do", "yes it is", "no i don't"):
@@ -156,11 +171,11 @@ def read_conditions(session, message):
         "packaging": (
             r"(?:have|with|in|kept|got) (?:the |its )?original (?:packaging|box)|"
             r"original packaging (?:is )?(?:available|intact)",
-            r"\b(?:without|don't have|do not have|lost|no|not in)\b.{0,22}(?:packaging|box)|"
+            r"\b(?:without|don't have|do not have|lost|no|not in|missing|discarded)\b.{0,22}(?:packaging|box)|"
             r"(?:packaging|box) (?:is )?(?:missing|lost|unavailable)",
         ),
         "tags": (r"tags? (?:are |is )?(?:still )?attached",
-                 r"removed|detached|no tags|tags.*(?:missing|not attached)"),
+                 r"removed|detached|no tags|tags?.*(?:missing|not attached|aren't attached)"),
     }
     for key, (positive, negative) in patterns.items():
         if re.search(negative, text):
@@ -175,6 +190,9 @@ def handle_return(state):
     problem, session.waiting = tools.eligibility(state["order"], session.conditions)
     if problem:
         session.pending = bool(session.waiting)
+        if not session.pending:
+            session.reason = ""
+            session.conditions.clear()
         return problem
     if not session.reason:
         session.waiting = "reason"

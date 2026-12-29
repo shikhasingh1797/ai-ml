@@ -1,42 +1,49 @@
 [
   {
     "order_id": "ORD1001",
-    "product": "Earbuds",
+    "customer": "Ravi",
+    "product": "Wireless Earbuds",
     "category": "electronics",
-    "price": 1999,
+    "price": 2499,
     "status": "delivered",
-    "delivered_on": "2026-12-16"
+    "delivered_on": "2026-12-15"
   },
   {
     "order_id": "ORD1002",
-    "product": "Running shoes",
+    "customer": "Priya",
+    "product": "Running Shoes",
     "category": "footwear",
-    "price": 2400,
+    "price": 3199,
     "status": "shipped",
-    "delivered_on": null
+    "delivered_on": null,
+    "expected_delivery": "2026-12-22",
+    "carrier": "BlueDart"
   },
   {
     "order_id": "ORD1003",
+    "customer": "Arjun",
     "product": "Smartwatch",
     "category": "electronics",
-    "price": 3499,
+    "price": 5999,
     "status": "delivered",
-    "delivered_on": "2026-12-10"
+    "delivered_on": "2026-12-01"
   },
   {
     "order_id": "ORD1004",
-    "product": "Phone case",
-    "category": "accessories",
-    "price": 399,
+    "customer": "Meena",
+    "product": "Cotton T-Shirt",
+    "category": "clothing",
+    "price": 799,
     "status": "delivered",
-    "delivered_on": "2026-12-18"
+    "delivered_on": "2026-12-08"
   },
   {
     "order_id": "ORD1005",
-    "product": "Cotton shirt",
-    "category": "clothing",
-    "price": 899,
-    "status": "cancelled",
-    "delivered_on": null
+    "customer": "Karan",
+    "product": "Phone Case",
+    "category": "accessories",
+    "price": 399,
+    "status": "delivered",
+    "delivered_on": "2026-12-14"
   }
 ]

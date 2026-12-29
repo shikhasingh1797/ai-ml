@@ -1,8 +1,24 @@
 # ShopEasy customer support agent
 
-FastAPI service for policy questions, order tracking and return requests. The evaluation date defaults to 20 December 2026.
+ShopEasy answers questions about orders, shipping, warranties and returns. It runs locally with FastAPI, LangGraph and a small set of Markdown policies. You can try it without an API key.
 
-**Data scope** — The five existing orders are demonstration records. The Markdown files contain the supplied assignment rules. Standard shipping takes 3–5 business days. Express shipping costs ₹99. Warranty excludes water and physical damage.
+The five orders in `data/orders.json` come from the assignment. The default date is 20 December 2026 so the examples give the same result every time.
+
+## Try these orders
+
+| Order | Customer and item | What to expect |
+| --- | --- | --- |
+| ORD1001 | Ravi, Wireless Earbuds, ₹2499 | Delivered 15 Dec. Ask about use and original packaging. |
+| ORD1002 | Priya, Running Shoes, ₹3199 | BlueDart expects delivery on 22 Dec. Returns must wait for delivery. |
+| ORD1003 | Arjun, Smartwatch, ₹5999 | Delivered 1 Dec. The 7-day return window has closed. |
+| ORD1004 | Meena, Cotton T-Shirt, ₹799 | Delivered 8 Dec. Check whether the tags are still attached. |
+| ORD1005 | Karan, Phone Case, ₹399 | Delivered 14 Dec. Accessories below ₹500 cannot be returned. |
+
+## Shipping and warranty
+
+Standard shipping takes 3–5 business days. Orders above ₹999 ship free. Otherwise standard shipping costs ₹49. Express shipping takes 1–2 days and costs ₹99.
+
+Electronics have a one-year warranty from delivery. It excludes water and physical damage.
 
 ## Run locally
 
@@ -34,7 +50,7 @@ Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/chat -ContentType appl
 
 ```json
 {
-  "answer": "ORD1002 — Running shoes (₹2400) was shipped.",
+  "answer": "ORD1002 — Priya, Running Shoes (₹3199). Shipped via BlueDart. Expected delivery on 2026-12-22.",
   "session_id": "session123",
   "tools_used": ["get_order_details"],
   "sources_used": []
@@ -62,7 +78,7 @@ Gemini receives function declarations and proposes a function name. LangGraph ro
 
 Delivery is day zero. Day 7 for electronics and day 15 for clothing and footwear are included. Electronics require both unused condition and original packaging. Clothing and footwear require attached tags. Accessories below ₹500 fail. For delivered accessories costing ₹500 or more the brief gives no additional restriction. Cancelled, undelivered and future-dated deliveries fail. Refunds go to the original payment method within 5–7 business days after pickup.
 
-The agent asks one condition question at a time and collects a reason. Try “I want to return ORD1001, the earbuds don't fit well”, then “yes” twice. The tool rechecks eligibility, locks the file, checks duplicates and replaces the JSON atomically. This example writes a real local record.
+The agent checks the order before asking about its condition. If the ID is unknown, it replies “Order not found” and stops. It asks for a reason if you haven’t given one. Try “I want to return ORD1001, the earbuds don't fit well”, then “yes” twice. The tool rechecks eligibility, locks the file, checks duplicates and replaces the JSON atomically. This example writes a real local record.
 
 A session stores the order ID, policy topic, pending question, reason and condition responses. Changing orders clears the previous item's details. A per-session lock serializes turns. Run a single worker because memory lives in the process and resets on restart.
 
@@ -73,9 +89,9 @@ $env:PYTHONUTF8='1'
 .\.venv\Scripts\python.exe -m pytest -qs --tb=short
 ```
 
-The first ten cases match the assignment questions. Additional tests cover API documentation, input errors, session isolation, eligibility boundaries, persisted return fields, unique IDs, duplicates and policy details. No paid API key is required. There is no OpenAI dependency.
+Tests use temporary copies of the order data and a fresh returns file. Your own returns stay untouched. The first ten cases match the assignment questions. Additional tests cover API documentation, input errors, session isolation, eligibility boundaries, persisted return fields, unique IDs, duplicates and policy details. No paid API key is required. There is no OpenAI dependency.
 
-See [captured output](outputs/test_results.txt). Tests use temporary order and return files, a fixed date, local responses and a simulated Gemini SDK call. The FAISS check skips if the model cannot load. A live Gemini request requires a valid account and quota.
+See [captured output](outputs/test_results.txt). The suite uses a fixed date and simulates Gemini calls. The FAISS check skips if the model cannot load. A live Gemini request requires a valid account and quota.
 
 ## Limits and next steps
 
@@ -85,7 +101,7 @@ This is a local demonstration. Session IDs do not authenticate customers. Add id
 
 - **What is RAG?** Retrieval-augmented generation finds relevant document sections before asking a model to answer. Here the response also names the Markdown file.
 - **What is an embedding?** A numeric representation of meaning. MiniLM maps each passage to 384 numbers so similar questions and passages can be compared.
-- **Why FAISS?** It provides fast local vector search. Exact search is easy to verify for eight small sections.
+- **Why FAISS?** It provides fast local vector search. Exact search is easy to verify for this small set of policies.
 - **Why LangGraph?** It makes the route, optional lookup and retrieval steps explicit and testable.
 - **How does function calling work?** Gemini returns a structured function choice. The router checks the user's intent and selects the Python path. Only validated returns reach the write tool.
 - **Why FastAPI?** Pydantic validates requests and responses, and FastAPI generates an interactive API reference.

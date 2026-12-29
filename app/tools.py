@@ -26,6 +26,8 @@ def get_order_details(order_id: str) -> dict | None:
 def eligibility(order, conditions):
     if order["status"] == "cancelled":
         return "Cancelled orders cannot be returned.", ""
+    if order["status"] == "shipped":
+        return "This order has shipped but has not been delivered yet.", ""
     if order["status"] != "delivered" or not order.get("delivered_on"):
         return "Delivery has not been confirmed.", ""
     days = (TODAY - date.fromisoformat(order["delivered_on"])).days

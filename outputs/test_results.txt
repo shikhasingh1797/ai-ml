@@ -1,49 +1,47 @@
-Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
-Loading weights: 100%|██████████| 103/103 [00:00<00:00, 1303.32it/s]
 What is the return policy for electronics?
 {"answer": "Electronics can be returned within 7 days of delivery. Items must be unused and in their original packaging. Source: return_policy.md", "session_id": "demo", "tools_used": ["search_policy"], "sources_used": ["return_policy.md"]}
 .Where is my order ORD1002?
-{"answer": "ORD1002 — Running shoes (₹2400) was shipped.", "session_id": "demo", "tools_used": ["get_order_details"], "sources_used": []}
+{"answer": "ORD1002 — Priya, Running Shoes (₹3199). Shipped via BlueDart. Expected delivery on 2026-12-22.", "session_id": "demo", "tools_used": ["get_order_details"], "sources_used": []}
 .I want to return ORD1001, the earbuds don't fit well.
-{"answer": "ORD1001 (Earbuds): Is the item unused? Source: return_policy.md", "session_id": "demo", "tools_used": ["get_order_details", "search_policy"], "sources_used": ["return_policy.md"]}
+{"answer": "ORD1001 (Wireless Earbuds): Is the item unused? Source: return_policy.md", "session_id": "demo", "tools_used": ["get_order_details", "search_policy"], "sources_used": ["return_policy.md"]}
 .Please return my order ORD1003.
-{"answer": "ORD1003 (Smartwatch): Delivered 10 days ago, outside the 7-day return window. Source: return_policy.md", "session_id": "demo", "tools_used": ["get_order_details", "search_policy"], "sources_used": ["return_policy.md"]}
+{"answer": "ORD1003 (Smartwatch): Delivered 19 days ago, outside the 7-day return window. Source: return_policy.md", "session_id": "demo", "tools_used": ["get_order_details", "search_policy"], "sources_used": ["return_policy.md"]}
 .Can I return ORD1004?
-{"answer": "ORD1004 (Phone case): Accessories below ₹500 are non-returnable. Source: return_policy.md", "session_id": "demo", "tools_used": ["get_order_details", "search_policy"], "sources_used": ["return_policy.md"]}
+{"answer": "ORD1004 (Cotton T-Shirt): Are the tags still attached? Source: return_policy.md", "session_id": "demo", "tools_used": ["get_order_details", "search_policy"], "sources_used": ["return_policy.md"]}
 .Return ORD1005 please.
-{"answer": "ORD1005 (Cotton shirt): Cancelled orders cannot be returned. Source: return_policy.md", "session_id": "demo", "tools_used": ["get_order_details", "search_policy"], "sources_used": ["return_policy.md"]}
+{"answer": "ORD1005 (Phone Case): Accessories below ₹500 are non-returnable. Source: return_policy.md", "session_id": "demo", "tools_used": ["get_order_details", "search_policy"], "sources_used": ["return_policy.md"]}
 .Is water damage covered under warranty for my smartwatch ORD1003?
-{"answer": "ORD1003 (Smartwatch): Water damage and physical damage are not covered under warranty. Source: warranty_policy.md", "session_id": "demo", "tools_used": ["get_order_details", "search_policy"], "sources_used": ["warranty_policy.md"]}
+{"answer": "ORD1003 (Smartwatch): Electronics have a 1-year warranty from delivery. Water damage and physical damage are not covered under warranty. Source: warranty_policy.md", "session_id": "demo", "tools_used": ["get_order_details", "search_policy"], "sources_used": ["warranty_policy.md"]}
 .I want to return my order.
 {"answer": "Please provide your order ID.", "session_id": "demo", "tools_used": [], "sources_used": []}
 .Where is ORD9999?
-{"answer": "Order ORD9999 not found. Please check the order ID.", "session_id": "demo", "tools_used": ["get_order_details"], "sources_used": []}
+{"answer": "Order not found", "session_id": "demo", "tools_used": ["get_order_details"], "sources_used": []}
 .Who won the cricket match yesterday?
 {"answer": "I can only help with ShopEasy orders, returns, shipping and warranties.", "session_id": "demo", "tools_used": [], "sources_used": []}
 .My order ID is ORD1001.
-{"answer": "ORD1001 — Earbuds (₹1999) was delivered on 2026-12-16.", "session_id": "demo", "tools_used": ["get_order_details"], "sources_used": []}
+{"answer": "ORD1001 — Ravi, Wireless Earbuds (₹2499). Delivered on 2026-12-15.", "session_id": "demo", "tools_used": ["get_order_details"], "sources_used": []}
 I want to return it.
-{"answer": "ORD1001 (Earbuds): Is the item unused? Source: return_policy.md", "session_id": "demo", "tools_used": ["get_order_details", "search_policy"], "sources_used": ["return_policy.md"]}
+{"answer": "ORD1001 (Wireless Earbuds): Is the item unused? Source: return_policy.md", "session_id": "demo", "tools_used": ["get_order_details", "search_policy"], "sources_used": ["return_policy.md"]}
 Where is it?
 {"answer": "Please provide your order ID.", "session_id": "other", "tools_used": [], "sources_used": []}
 Yes
-{"answer": "ORD1001 (Earbuds): Do you have the original packaging? Source: return_policy.md", "session_id": "demo", "tools_used": ["get_order_details", "search_policy"], "sources_used": ["return_policy.md"]}
+{"answer": "ORD1001 (Wireless Earbuds): Do you have the original packaging? Source: return_policy.md", "session_id": "demo", "tools_used": ["get_order_details", "search_policy"], "sources_used": ["return_policy.md"]}
 yes
-{"answer": "ORD1001 (Earbuds): What is the reason for your return? Source: return_policy.md", "session_id": "demo", "tools_used": ["get_order_details", "search_policy"], "sources_used": ["return_policy.md"]}
+{"answer": "ORD1001 (Wireless Earbuds): What is the reason for your return? Source: return_policy.md", "session_id": "demo", "tools_used": ["get_order_details", "search_policy"], "sources_used": ["return_policy.md"]}
 Poor fit
-{"answer": "ORD1001 (Earbuds): Return RET-4f2e9a415f6d4d1aa779568bab73a680 created for ORD1001. Source: return_policy.md", "session_id": "demo", "tools_used": ["get_order_details", "search_policy", "create_return_request"], "sources_used": ["return_policy.md"]}
+{"answer": "ORD1001 (Wireless Earbuds): Return RET-db6fb049df96459d976058af45214812 created for ORD1001. Source: return_policy.md", "session_id": "demo", "tools_used": ["get_order_details", "search_policy", "create_return_request"], "sources_used": ["return_policy.md"]}
 Return ORD1001, unused with original packaging because of fit
-{"answer": "ORD1001 (Earbuds): Return already requested (RET-4f2e9a415f6d4d1aa779568bab73a680). Source: return_policy.md", "session_id": "new", "tools_used": ["get_order_details", "search_policy", "create_return_request"], "sources_used": ["return_policy.md"]}
+{"answer": "ORD1001 (Wireless Earbuds): Return already requested (RET-db6fb049df96459d976058af45214812). Source: return_policy.md", "session_id": "new", "tools_used": ["get_order_details", "search_policy", "create_return_request"], "sources_used": ["return_policy.md"]}
 ....Please return my order
 {"answer": "Please provide your order ID.", "session_id": "demo", "tools_used": [], "sources_used": []}
 ORD1001
-{"answer": "ORD1001 (Earbuds): Is the item unused? Source: return_policy.md", "session_id": "demo", "tools_used": ["get_order_details", "search_policy"], "sources_used": ["return_policy.md"]}
+{"answer": "ORD1001 (Wireless Earbuds): Is the item unused? Source: return_policy.md", "session_id": "demo", "tools_used": ["get_order_details", "search_policy"], "sources_used": ["return_policy.md"]}
 yes
-{"answer": "ORD1001 (Earbuds): Do you have the original packaging? Source: return_policy.md", "session_id": "demo", "tools_used": ["get_order_details", "search_policy"], "sources_used": ["return_policy.md"]}
+{"answer": "ORD1001 (Wireless Earbuds): Do you have the original packaging? Source: return_policy.md", "session_id": "demo", "tools_used": ["get_order_details", "search_policy"], "sources_used": ["return_policy.md"]}
 no
-{"answer": "ORD1001 (Earbuds): Original packaging is required. Source: return_policy.md", "session_id": "demo", "tools_used": ["get_order_details", "search_policy"], "sources_used": ["return_policy.md"]}
+{"answer": "ORD1001 (Wireless Earbuds): Original packaging is required. Source: return_policy.md", "session_id": "demo", "tools_used": ["get_order_details", "search_policy"], "sources_used": ["return_policy.md"]}
 ...How much do couriers charge?
-{"answer": "Express shipping costs ₹99.\nStandard shipping takes 3–5 business days. Source: shipping_policy.md", "session_id": "demo", "tools_used": ["search_policy"], "sources_used": ["shipping_policy.md"]}
+{"answer": "Standard shipping is free for orders above ₹999. Otherwise, it costs ₹49.\nExpress shipping takes 1–2 days and costs ₹99.\nStandard shipping takes 3–5 business days. Source: shipping_policy.md", "session_id": "demo", "tools_used": ["search_policy"], "sources_used": ["shipping_policy.md"]}
 Refunds?
 {"answer": "Refunds go to the original payment method within 5–7 business days after pickup. Source: return_policy.md", "session_id": "demo", "tools_used": ["search_policy"], "sources_used": ["return_policy.md"]}
 .Clothing return policy
@@ -52,28 +50,70 @@ Refunds?
 .How long does standard shipping take?
 {"answer": "Standard shipping takes 3–5 business days. Source: shipping_policy.md", "session_id": "demo", "tools_used": ["search_policy"], "sources_used": ["shipping_policy.md"]}
 .How much is express delivery?
-{"answer": "Express shipping costs ₹99. Source: shipping_policy.md", "session_id": "demo", "tools_used": ["search_policy"], "sources_used": ["shipping_policy.md"]}
+{"answer": "Express shipping takes 1–2 days and costs ₹99. Source: shipping_policy.md", "session_id": "demo", "tools_used": ["search_policy"], "sources_used": ["shipping_policy.md"]}
 .Is physical damage covered?
-{"answer": "Water damage and physical damage are not covered under warranty. Source: warranty_policy.md", "session_id": "demo", "tools_used": ["search_policy"], "sources_used": ["warranty_policy.md"]}
+{"answer": "Electronics have a 1-year warranty from delivery. Water damage and physical damage are not covered under warranty. Source: warranty_policy.md", "session_id": "demo", "tools_used": ["search_policy"], "sources_used": ["warranty_policy.md"]}
 .How long does it take to get a refund?
 {"answer": "Refunds go to the original payment method within 5–7 business days after pickup. Source: return_policy.md", "session_id": "demo", "tools_used": ["search_policy"], "sources_used": ["return_policy.md"]}
 .Can I return footwear?
 {"answer": "Clothing and footwear can be returned within 15 days of delivery with tags attached. Source: return_policy.md", "session_id": "demo", "tools_used": ["search_policy"], "sources_used": ["return_policy.md"]}
 ..Return ORD9999
-{"answer": "Order ORD9999 not found. Please check the order ID.", "session_id": "demo", "tools_used": ["get_order_details"], "sources_used": []}
+{"answer": "Order not found", "session_id": "demo", "tools_used": ["get_order_details"], "sources_used": []}
 ORD1001
-{"answer": "ORD1001 (Earbuds): Is the item unused? Source: return_policy.md", "session_id": "demo", "tools_used": ["get_order_details", "search_policy"], "sources_used": ["return_policy.md"]}
+{"answer": "ORD1001 (Wireless Earbuds): Is the item unused? Source: return_policy.md", "session_id": "demo", "tools_used": ["get_order_details", "search_policy"], "sources_used": ["return_policy.md"]}
 .Return ORD1001, poor fit
-{"answer": "ORD1001 (Earbuds): Is the item unused? Source: return_policy.md", "session_id": "demo", "tools_used": ["get_order_details", "search_policy"], "sources_used": ["return_policy.md"]}
+{"answer": "ORD1001 (Wireless Earbuds): Is the item unused? Source: return_policy.md", "session_id": "demo", "tools_used": ["get_order_details", "search_policy"], "sources_used": ["return_policy.md"]}
 yes
-{"answer": "ORD1001 (Earbuds): Do you have the original packaging? Source: return_policy.md", "session_id": "demo", "tools_used": ["get_order_details", "search_policy"], "sources_used": ["return_policy.md"]}
+{"answer": "ORD1001 (Wireless Earbuds): Do you have the original packaging? Source: return_policy.md", "session_id": "demo", "tools_used": ["get_order_details", "search_policy"], "sources_used": ["return_policy.md"]}
 yes
-{"answer": "ORD1001 (Earbuds): Return RET-6f1bf3a7cb404ddb87ff8202afc22361 created for ORD1001. Source: return_policy.md", "session_id": "demo", "tools_used": ["get_order_details", "search_policy", "create_return_request"], "sources_used": ["return_policy.md"]}
-Return ORD2001, poor fit
-{"answer": "ORD2001 (Earbuds): Is the item unused? Source: return_policy.md", "session_id": "demo", "tools_used": ["get_order_details", "search_policy"], "sources_used": ["return_policy.md"]}
+{"answer": "ORD1001 (Wireless Earbuds): Return RET-08d8753aa82e4876b92add5eefcab966 created for ORD1001. Source: return_policy.md", "session_id": "demo", "tools_used": ["get_order_details", "search_policy", "create_return_request"], "sources_used": ["return_policy.md"]}
+Return ORD1004, too small
+{"answer": "ORD1004 (Cotton T-Shirt): Are the tags still attached? Source: return_policy.md", "session_id": "demo", "tools_used": ["get_order_details", "search_policy"], "sources_used": ["return_policy.md"]}
 yes
-{"answer": "ORD2001 (Earbuds): Do you have the original packaging? Source: return_policy.md", "session_id": "demo", "tools_used": ["get_order_details", "search_policy"], "sources_used": ["return_policy.md"]}
+{"answer": "ORD1004 (Cotton T-Shirt): Return RET-133f6a87e24e40129823d87fd2449a21 created for ORD1004. Source: return_policy.md", "session_id": "demo", "tools_used": ["get_order_details", "search_policy", "create_return_request"], "sources_used": ["return_policy.md"]}
+.Return ORD2001, unused with original packaging because of fit
+{"answer": "Order not found", "session_id": "demo", "tools_used": ["get_order_details"], "sources_used": []}
+.Return ORD9999, unused with original packaging because of fit
+{"answer": "Order not found", "session_id": "demo", "tools_used": ["get_order_details"], "sources_used": []}
+.Return ORD1002, unused with original packaging because of fit
+{"answer": "ORD1002 (Running Shoes): This order has shipped but has not been delivered yet. Source: return_policy.md", "session_id": "demo", "tools_used": ["get_order_details", "search_policy"], "sources_used": ["return_policy.md"]}
+.Return ORD1003, unused with original packaging because of fit
+{"answer": "ORD1003 (Smartwatch): Delivered 19 days ago, outside the 7-day return window. Source: return_policy.md", "session_id": "demo", "tools_used": ["get_order_details", "search_policy"], "sources_used": ["return_policy.md"]}
+.Return ORD1005, unused with original packaging because of fit
+{"answer": "ORD1005 (Phone Case): Accessories below ₹500 are non-returnable. Source: return_policy.md", "session_id": "demo", "tools_used": ["get_order_details", "search_policy"], "sources_used": ["return_policy.md"]}
+.Return ORD1001, poor fit
+{"answer": "ORD1001 (Wireless Earbuds): Is the item unused? Source: return_policy.md", "session_id": "demo", "tools_used": ["get_order_details", "search_policy"], "sources_used": ["return_policy.md"]}
 yes
-{"answer": "ORD2001 (Earbuds): Return RET-cc4af26cf126440b95520c1a9f9a7dfc created for ORD2001. Source: return_policy.md", "session_id": "demo", "tools_used": ["get_order_details", "search_policy", "create_return_request"], "sources_used": ["return_policy.md"]}
+{"answer": "ORD1001 (Wireless Earbuds): Do you have the original packaging? Source: return_policy.md", "session_id": "demo", "tools_used": ["get_order_details", "search_policy"], "sources_used": ["return_policy.md"]}
+Return ORD2001
+{"answer": "Order not found", "session_id": "demo", "tools_used": ["get_order_details"], "sources_used": []}
+.Return ORD1001, poor fit
+{"answer": "ORD1001 (Wireless Earbuds): Is the item unused? Source: return_policy.md", "session_id": "a", "tools_used": ["get_order_details", "search_policy"], "sources_used": ["return_policy.md"]}
+Return ORD1004, too large
+{"answer": "ORD1004 (Cotton T-Shirt): Are the tags still attached? Source: return_policy.md", "session_id": "b", "tools_used": ["get_order_details", "search_policy"], "sources_used": ["return_policy.md"]}
+yes
+{"answer": "ORD1001 (Wireless Earbuds): Do you have the original packaging? Source: return_policy.md", "session_id": "a", "tools_used": ["get_order_details", "search_policy"], "sources_used": ["return_policy.md"]}
+no
+{"answer": "ORD1004 (Cotton T-Shirt): Tags must be attached. Source: return_policy.md", "session_id": "b", "tools_used": ["get_order_details", "search_policy"], "sources_used": ["return_policy.md"]}
+yes
+{"answer": "ORD1001 (Wireless Earbuds): Return RET-ed9e60b3c7024f1492901c292b28d7c2 created for ORD1001. Source: return_policy.md", "session_id": "a", "tools_used": ["get_order_details", "search_policy", "create_return_request"], "sources_used": ["return_policy.md"]}
+..What is the shipping policy?
+{"answer": "Standard shipping takes 3–5 business days.\nStandard shipping is free for orders above ₹999. Otherwise, it costs ₹49.\nExpress shipping takes 1–2 days and costs ₹99. Source: shipping_policy.md", "session_id": "demo", "tools_used": ["search_policy"], "sources_used": ["shipping_policy.md"]}
+Electronics warranty?
+{"answer": "Electronics have a 1-year warranty from delivery. Water damage and physical damage are not covered under warranty. Source: warranty_policy.md", "session_id": "demo", "tools_used": ["search_policy"], "sources_used": ["warranty_policy.md"]}
+Refund policy?
+{"answer": "Refunds go to the original payment method within 5–7 business days after pickup. Source: return_policy.md", "session_id": "demo", "tools_used": ["search_policy"], "sources_used": ["return_policy.md"]}
+.Return ORD1001, poor fit
+{"answer": "ORD1001 (Wireless Earbuds): Is the item unused? Source: return_policy.md", "session_id": "demo", "tools_used": ["get_order_details", "search_policy"], "sources_used": ["return_policy.md"]}
+Maybe unused
+{"answer": "ORD1001 (Wireless Earbuds): Is the item unused? Source: return_policy.md", "session_id": "demo", "tools_used": ["get_order_details", "search_policy"], "sources_used": ["return_policy.md"]}
+yes
+{"answer": "ORD1001 (Wireless Earbuds): Do you have the original packaging? Source: return_policy.md", "session_id": "demo", "tools_used": ["get_order_details", "search_policy"], "sources_used": ["return_policy.md"]}
+not sure if I have the original box
+{"answer": "ORD1001 (Wireless Earbuds): Do you have the original packaging? Source: return_policy.md", "session_id": "demo", "tools_used": ["get_order_details", "search_policy"], "sources_used": ["return_policy.md"]}
+Return ORD1001X
+{"answer": "Order not found", "session_id": "demo", "tools_used": [], "sources_used": []}
+yes
+{"answer": "Please provide your order ID.", "session_id": "demo", "tools_used": [], "sources_used": []}
 .
-28 passed in 20.87s
+38 passed in 26.49s

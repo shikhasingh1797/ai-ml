@@ -37,11 +37,11 @@ def ask(message, session="demo"):
 
 @pytest.mark.parametrize("message,expected,source,lookup", [
     ("What is the return policy for electronics?", "7 days", "return", False),
-    ("Where is my order ORD1002?", "Running shoes (₹2400) was shipped", "", True),
+    ("Where is my order ORD1002?", "Priya, Running Shoes (₹3199). Shipped via BlueDart. Expected delivery on 2026-12-22", "", True),
     ("I want to return ORD1001, the earbuds don't fit well.", "unused?", "return", True),
-    ("Please return my order ORD1003.", "10 days ago", "return", True),
-    ("Can I return ORD1004?", "below ₹500", "return", True),
-    ("Return ORD1005 please.", "Cancelled", "return", True),
+    ("Please return my order ORD1003.", "19 days ago", "return", True),
+    ("Can I return ORD1004?", "tags still attached?", "return", True),
+    ("Return ORD1005 please.", "below ₹500", "return", True),
     ("Is water damage covered under warranty for my smartwatch ORD1003?",
      "Water damage and physical damage are not covered", "warranty", True),
     ("I want to return my order.", "provide your order ID", "", False),
@@ -100,7 +100,7 @@ def test_pending_order_and_rejection():
 
 
 def test_price():
-    order = tools.get_order_details("ORD1004")
+    order = tools.get_order_details("ORD1005")
     assert tools.eligibility(order | {"price": 500}, {}) == ("", "")
 
 
@@ -173,13 +173,72 @@ def test_corrected_id():
 
 
 def test_unique_requests():
-    path = tools.DATA / "orders.json"
-    orders = json.loads(path.read_text())
-    orders.append(orders[0] | {"order_id": "ORD2001"})
-    path.write_text(json.dumps(orders))
-    for order_id in ("ORD1001", "ORD2001"):
-        ask(f"Return {order_id}, poor fit")
-        ask("yes")
-        assert "created" in ask("yes")["answer"]
+    ask("Return ORD1001, poor fit")
+    ask("yes")
+    assert "created" in ask("yes")["answer"]
+    assert "tags still attached?" in ask("Return ORD1004, too small")["answer"]
+    assert "created" in ask("yes")["answer"]
     records = json.loads((tools.DATA / "returns.json").read_text())
+    assert [r["order_id"] for r in records] == ["ORD1001", "ORD1004"]
+    assert records[1]["conditions"] == {"tags": True}
     assert len({r["request_id"] for r in records}) == 2
+
+
+@pytest.mark.parametrize("order_id,expected", [
+    ("ORD2001", "Order not found"),
+    ("ORD9999", "Order not found"),
+    ("ORD1002", "not been delivered"),
+    ("ORD1003", "outside the 7-day"),
+    ("ORD1005", "below ₹500"),
+])
+def test_blocked_before_submission(order_id, expected, monkeypatch):
+    submit = Mock()
+    monkeypatch.setattr(tools, "create_return_request", submit)
+    result = ask(f"Return {order_id}, unused with original packaging because of fit")
+    assert expected in result["answer"]
+    assert "get_order_details" in result["tools_used"]
+    submit.assert_not_called()
+
+
+def test_unknown_order_during_return():
+    ask("Return ORD1001, poor fit")
+    ask("yes")
+    assert ask("Return ORD2001")["answer"] == "Order not found"
+    assert tools.get_order_details("ORD2001") is None
+    assert "Order not found" in tools.create_return_request("ORD2001", "poor fit")
+    assert json.loads((tools.DATA / "returns.json").read_text()) == []
+
+
+def test_independent_returns():
+    assert "unused?" in ask("Return ORD1001, poor fit", "a")["answer"]
+    assert "tags still attached?" in ask("Return ORD1004, too large", "b")["answer"]
+    assert "packaging?" in ask("yes", "a")["answer"]
+    assert "Tags must be attached" in ask("no", "b")["answer"]
+    assert "created" in ask("yes", "a")["answer"]
+    record, = json.loads((tools.DATA / "returns.json").read_text())
+    assert record["order_id"] == "ORD1001"
+
+
+def test_cancelled():
+    assert "Cancelled" in tools.eligibility({"status": "cancelled"}, {})[0]
+
+
+def test_shipping_and_warranty():
+    shipping = ask("What is the shipping policy?")["answer"]
+    for detail in ("3–5 business days", "1–2 days", "₹99", "above ₹999", "₹49"):
+        assert detail in shipping
+    warranty = ask("Electronics warranty?")["answer"]
+    assert "1-year warranty from delivery" in warranty
+    assert "Water damage and physical damage are not covered" in warranty
+    refund = ask("Refund policy?")["answer"]
+    assert "original payment method within 5–7 business days after pickup" in refund
+
+
+def test_uncertain_condition_and_invalid_id():
+    ask("Return ORD1001, poor fit")
+    assert "unused?" in ask("Maybe unused")["answer"]
+    assert "packaging?" in ask("yes")["answer"]
+    assert "packaging?" in ask("not sure if I have the original box")["answer"]
+    assert ask("Return ORD1001X")["answer"] == "Order not found"
+    assert "order ID" in ask("yes")["answer"]
+    assert json.loads((tools.DATA / "returns.json").read_text()) == []
