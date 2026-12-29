@@ -22,9 +22,11 @@ Electronics have a one-year warranty from delivery. It excludes water and physic
 
 ## Run locally
 
-Use Python 3.11 (tested) or 3.12. From the project directory in PowerShell run the following on a fresh checkout.
+Use Python 3.11 (tested) or 3.12. Run these commands in PowerShell. If you already have the repository open, skip the first two lines.
 
 ```powershell
+git clone https://github.com/shikhasingh1797/ai-ml.git
+cd ai-ml
 py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 if (!(Test-Path .env)) { Copy-Item .env.example .env }
@@ -91,7 +93,7 @@ $env:PYTHONUTF8='1'
 
 Tests use temporary copies of the order data and a fresh returns file. Your own returns stay untouched. The first ten cases match the assignment questions. Additional tests cover API documentation, input errors, session isolation, eligibility boundaries, persisted return fields, unique IDs, duplicates and policy details. No paid API key is required. There is no OpenAI dependency.
 
-See [captured output](outputs/test_results.txt). The suite uses a fixed date and simulates Gemini calls. The FAISS check skips if the model cannot load. A live Gemini request requires a valid account and quota.
+The [full test report](outputs/test_results.txt) covers all 38 tests. The [37-test report](test%20result.txt) excludes only the later test for uncertain answers and malformed order IDs. To reproduce that run, append `-k "not test_uncertain_condition_and_invalid_id"` to the pytest command. The suite uses a fixed date and simulates Gemini calls. The FAISS check skips if the model cannot load. A live Gemini request requires a valid account and quota.
 
 ## Limits and next steps
 

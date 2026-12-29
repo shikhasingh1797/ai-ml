@@ -29,9 +29,9 @@ Yes
 yes
 {"answer": "ORD1001 (Wireless Earbuds): What is the reason for your return? Source: return_policy.md", "session_id": "demo", "tools_used": ["get_order_details", "search_policy"], "sources_used": ["return_policy.md"]}
 Poor fit
-{"answer": "ORD1001 (Wireless Earbuds): Return RET-db6fb049df96459d976058af45214812 created for ORD1001. Source: return_policy.md", "session_id": "demo", "tools_used": ["get_order_details", "search_policy", "create_return_request"], "sources_used": ["return_policy.md"]}
+{"answer": "ORD1001 (Wireless Earbuds): Return RET-e83675687e6343c09cc7aefe5e710ed0 created for ORD1001. Source: return_policy.md", "session_id": "demo", "tools_used": ["get_order_details", "search_policy", "create_return_request"], "sources_used": ["return_policy.md"]}
 Return ORD1001, unused with original packaging because of fit
-{"answer": "ORD1001 (Wireless Earbuds): Return already requested (RET-db6fb049df96459d976058af45214812). Source: return_policy.md", "session_id": "new", "tools_used": ["get_order_details", "search_policy", "create_return_request"], "sources_used": ["return_policy.md"]}
+{"answer": "ORD1001 (Wireless Earbuds): Return already requested (RET-e83675687e6343c09cc7aefe5e710ed0). Source: return_policy.md", "session_id": "new", "tools_used": ["get_order_details", "search_policy", "create_return_request"], "sources_used": ["return_policy.md"]}
 ....Please return my order
 {"answer": "Please provide your order ID.", "session_id": "demo", "tools_used": [], "sources_used": []}
 ORD1001
@@ -66,11 +66,11 @@ ORD1001
 yes
 {"answer": "ORD1001 (Wireless Earbuds): Do you have the original packaging? Source: return_policy.md", "session_id": "demo", "tools_used": ["get_order_details", "search_policy"], "sources_used": ["return_policy.md"]}
 yes
-{"answer": "ORD1001 (Wireless Earbuds): Return RET-08d8753aa82e4876b92add5eefcab966 created for ORD1001. Source: return_policy.md", "session_id": "demo", "tools_used": ["get_order_details", "search_policy", "create_return_request"], "sources_used": ["return_policy.md"]}
+{"answer": "ORD1001 (Wireless Earbuds): Return RET-e728deab7fcd4b1a8dde632239b05647 created for ORD1001. Source: return_policy.md", "session_id": "demo", "tools_used": ["get_order_details", "search_policy", "create_return_request"], "sources_used": ["return_policy.md"]}
 Return ORD1004, too small
 {"answer": "ORD1004 (Cotton T-Shirt): Are the tags still attached? Source: return_policy.md", "session_id": "demo", "tools_used": ["get_order_details", "search_policy"], "sources_used": ["return_policy.md"]}
 yes
-{"answer": "ORD1004 (Cotton T-Shirt): Return RET-133f6a87e24e40129823d87fd2449a21 created for ORD1004. Source: return_policy.md", "session_id": "demo", "tools_used": ["get_order_details", "search_policy", "create_return_request"], "sources_used": ["return_policy.md"]}
+{"answer": "ORD1004 (Cotton T-Shirt): Return RET-02f79593087848a6a66e7a20f1d6e505 created for ORD1004. Source: return_policy.md", "session_id": "demo", "tools_used": ["get_order_details", "search_policy", "create_return_request"], "sources_used": ["return_policy.md"]}
 .Return ORD2001, unused with original packaging because of fit
 {"answer": "Order not found", "session_id": "demo", "tools_used": ["get_order_details"], "sources_used": []}
 .Return ORD9999, unused with original packaging because of fit
@@ -96,7 +96,7 @@ yes
 no
 {"answer": "ORD1004 (Cotton T-Shirt): Tags must be attached. Source: return_policy.md", "session_id": "b", "tools_used": ["get_order_details", "search_policy"], "sources_used": ["return_policy.md"]}
 yes
-{"answer": "ORD1001 (Wireless Earbuds): Return RET-ed9e60b3c7024f1492901c292b28d7c2 created for ORD1001. Source: return_policy.md", "session_id": "a", "tools_used": ["get_order_details", "search_policy", "create_return_request"], "sources_used": ["return_policy.md"]}
+{"answer": "ORD1001 (Wireless Earbuds): Return RET-6abda1c25a23430a8e6519cc3c16ae01 created for ORD1001. Source: return_policy.md", "session_id": "a", "tools_used": ["get_order_details", "search_policy", "create_return_request"], "sources_used": ["return_policy.md"]}
 ..What is the shipping policy?
 {"answer": "Standard shipping takes 3–5 business days.\nStandard shipping is free for orders above ₹999. Otherwise, it costs ₹49.\nExpress shipping takes 1–2 days and costs ₹99. Source: shipping_policy.md", "session_id": "demo", "tools_used": ["search_policy"], "sources_used": ["shipping_policy.md"]}
 Electronics warranty?
@@ -116,4 +116,4 @@ Return ORD1001X
 yes
 {"answer": "Please provide your order ID.", "session_id": "demo", "tools_used": [], "sources_used": []}
 .
-38 passed in 26.49s
+38 passed in 18.67s
